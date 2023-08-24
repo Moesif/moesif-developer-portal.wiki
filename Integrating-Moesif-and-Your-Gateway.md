@@ -1,4 +1,4 @@
-### Kong
+## Kong
 
 The Moesif Developer Portal can be used with a running instance of Kong.
 
