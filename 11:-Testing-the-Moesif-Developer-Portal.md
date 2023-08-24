@@ -20,7 +20,7 @@ In **Kong**, under **Consumers**, you should also see your new user added. For t
 
 ### AWS
 
-#### Documentation Coming Soon
+Documentation Coming Soon
 
 ### Tyk
 
