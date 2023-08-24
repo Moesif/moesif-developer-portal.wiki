@@ -1,4 +1,4 @@
-## Kong
+### Kong
 
 The Moesif Developer Portal can be used with a running instance of Kong.
 
@@ -54,7 +54,7 @@ Lastly, to save our plugin configuration, scroll down to the bottom of the scree
 
 ### AWS
 
-Documentation coming soon.
+#### Documentation coming soon.
 
 ---
 
