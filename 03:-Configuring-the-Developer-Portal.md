@@ -76,6 +76,12 @@ TYK_DASH_ORG_ID="TYK_DASH_ORG_ID"
 # Okta envars
 OKTA_DOMAIN="https://you-okta-url.okta.com/"
 OKTA_API_TOKEN="Okta API Token"
+
+# Auth0 envars
+AUTH0_DOMAIN="your-domain.us.auth0.com"
+AUTH0_CLIENT_ID="auth0 client ID"
+AUTH0_CLIENT_SECRET="auth0 client secret"
+AUTH0_MANAGEMENT_API_AUDIENCE="https://your-domain.us.auth0.com/api/v2/"
 ```
 
 The only values we need set in this `.env` file currently will be your Gateway URL (Kong / Tyk) and `MOESIF_APPLICATION_ID`.
@@ -86,7 +92,7 @@ For the `KONG_URL`, If you’re running a local instance of Kong, by default thi
 
 #### AWS
 
-##### Documentation Coming Soon
+For the `AWS_INVOKE_URL`, you'll need to grab the __Invoke URL__ from your AWS API gateway instance. To do this, go to your API Gateway instance, click on __Stages__, and then select the appropriate stage. On the __Stage Editor__ screen, grab the __Invoke URL__ and paste the value into `AWS_INVOKE_URL`.
 
 #### Tyk
 
