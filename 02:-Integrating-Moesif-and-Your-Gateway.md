@@ -54,7 +54,41 @@ Lastly, to save our plugin configuration, scroll down to the bottom of the scree
 
 ### AWS
 
-#### Documentation coming soon.
+The Moesif Developer Portal can be used with a running instance of AWS API Gateway.
+
+To integrate Moesif and AWS API Gateway, you can follow our guide that covers [integrating Moesif and AWS API Gateway in detail](https://www.moesif.com/docs/guides/integrating-api-analytics-with-aws-api-gateway/). Alternatively, you can also check out [our integration documentation for Tyk](https://www.moesif.com/docs/server-integration/aws-api-gateway/) if you’re already an experienced AWS user. Once you have the integration set, you’ll be ready to move to the next step in the Moesif Developer Portal setup process.
+
+Before proceeding, you'll also need to make sure that you've set up an API endpoint within AWS API Gateway and added the custom Authorizer covered below.
+
+#### Add The Auth0 Authorizer to AWS API Gateway
+We will add a custom Lambda Authorizer to our AWS API Gateway endpoint. Our first step is to enter the __dev-portal-authorizer__ project in the Moesif Developer Portal. Once you have the project opened in a terminal pointing to the __dev-portal-authorizer__ directory, do the following:
+
+Run `npm install` to install the project's dependencies.
+After the dependencies are installed, zip up the project using `npm run zip`. From this command, an __authorizer.zip__ file will be created in the root directory of the __authorizer__ project.
+
+* Next, log into AWS Lambda and from the main page click __Create function__ in the top-right corner. From here, you’ll do the following:
+* On the __Create function__ screen:
+* Select __Author from scratch__
+* Set the __Function name__ field as `Auth0Authorizer`
+* Choose `Node.js 18.x` as the __Runtime__ and `x86_64` as the __Architecture__
+* Everything else can stay as the default and then you’ll click __Create function__
+* On the __Auth0Authorizer__ screen, under __Code source__, click the __Upload from__ dropdown and select __.zip file__.
+* In the modal that appears, either drop your __.zip__ file onto it or select it from the file explorer by clicking the __Upload__ button. Then click __Save__ to load the .zip code.
+
+In AWS API Gateway, we will create the Authorizer by clicking on __Authorizers__ in the left-side menu. On the __Authorizers__ screen, we will do the following:
+* Click __Create New Authorizer__
+* Add our __Name__ as `Auth0_Authorizer`
+* Select the type as `Lambda`
+* Set the __Lambda Event Payload__ as `Token`
+* Set the __Token Source__ as `Authorization`
+* The rest of the fields can be left as their defaults, and you can click __Create__ to create the Authorizer.
+
+Next, we will add the Authorizer by going to __Resources__ in the left-side menu, clicking on our endpoint, and bringing up the __Method Execution__ screen. On this screen, do the following:
+* Click on __Method Request__
+* Under __Settings__ > __Authorizer__, click the __Edit__ (pencil) icon and select `Auth0_Authorizer`. Click the checkmark to save the setting.
+* Make sure that __API Key Required__ is set to `false`
+
+Lastly, select the appropriate stage from the list at __Stages__ in the left-side menu. In the __Stage Editor__ screen, click on the __Logs/Tracing__ tab. Under __Custom Access Logging__ > __Log Format__, paste in the log format from the __my-dev-portal-authorizer/aws-config/CustomAccessLogging_LogFormat.json__ file. The key here is that the ` "principalId": "$context.authorizer.principalId"` formatter is included to ensure that the Stripe data is correctly attributed to the request in Moesif.
 
 ---
 
