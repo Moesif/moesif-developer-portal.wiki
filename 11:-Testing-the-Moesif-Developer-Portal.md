@@ -20,7 +20,34 @@ In **Kong**, under **Consumers**, you should also see your new user added. For t
 
 ### AWS
 
-Documentation Coming Soon
+With the amount of moving parts in the AWS implementation for the Moesif Developer Portal, it’s important to ensure that everything functions as intended.
+
+Log the current user out of the Moesif Developer Portal if you have one logged in. Execute the following steps to confirm that the flow is working as intended:
+
+* In the Moesif Developer Portal, log in with an existing user OR create a new user, log out, and log back in.
+* Next, go to the __Keys__ screen in the developer portal
+* From the __Keys__ screen, generate a new key and copy it onto your clipboard
+* Navigate to [www.jwt.io](www.jwt.io) and go to the __Debugger__ screen. Paste the key into the debugger and ensure that both the Stripe Customer and Subscription ID have been added to the token’s data under the __stripeCustomerId__ and __stripeSubscriptionId__ fields. For example, your payload data should look like this:
+
+``` shell
+{
+ "stripeCustomerId": "cus_OXDy3IqRlUfHOz",
+ "stripeSubscriptionId": "sub_1Nk9WyCUAiurhyBq9qUzE9w1",
+ "iss": "https://dev-zojlepeedyeleun3.us.auth0.com/",
+ "sub": "auth0|64ecdd7f90d5900e79704f1e",
+ "aud": [
+   "http://127.0.0.1:3030",
+   "https://dev-zojlepeedyeleun3.us.auth0.com/userinfo"
+ ],
+ "iat": 1693487303,
+ "exp": 1693573703,
+ "azp": "VFgqgySNsjhRJCl5DjsU6niftMDxIByT",
+ "scope": "openid profile email offline_access"
+}
+```
+
+Once the Stripe info is confirmed in the token, send a request to your AWS Gateway endpoint and confirm that the API call shows up in the __Live Event Log__ in Moesif. The API call should have the Stripe Customer and Subscription ID added in the Moesif User and Company fields, respectively.
+Lastly, add an invalid token (the easiest thing to do is remove a few characters from your existing token to invalidate it) and ensure that the AWS Lambda Authorizer we added also rejects any unauthorized calls.
 
 ### Tyk
 
