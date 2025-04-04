@@ -1,3 +1,4 @@
+- [[Home]]
 - [[Developer Portal Overview]]
 - [[Configure Auth0 for Identity]]
 - [[Configure Okta for Identity]]
