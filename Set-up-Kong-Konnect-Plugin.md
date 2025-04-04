@@ -92,7 +92,7 @@ Save the `docker-compose.yml` file to ensure the updated values are persisted.
 
 ## Testing the Developer Portal
 
-Once the Developer portal is configured, testing out all of the moving parts of the Developer Portal is crucial. Doing this ensures that everything is working as intended. See our detailed testing process [here](https://www.moesif.com/docs/developer-portal/using-the-portal/).
+Once the Developer portal is configured, testing out all of the moving parts of the Developer Portal is crucial. Doing this ensures that everything is working as intended. See our [detailed testing process](https://github.com/Moesif/moesif-developer-portal/wiki/Using-the-Developer-Portal#testing-the-developer-portal).
 
 ## Verifying Key Provisioning Functionality via Kong Konnect
 
