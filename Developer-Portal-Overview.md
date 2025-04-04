@@ -4,7 +4,7 @@ The Moesif developer portal is an open-source app that you can deploy to provide
 
 As an open-source project, you can customize the brand and user experience to meet your requirements without fear of vendor lock-in.
 
-![Screenshot of Moesif Developer Portal](https://www.moesif.com/docs/images/docs/developer-portal/dev-portal-products-and-plans.png)
+![Screenshot of Moesif Developer Portal](https://www.moesif.com/docs/images/docs/developer-portal/dev-portal-products-and-plans.png "Screenshot of Moesif Developer Portal")
 
 ## Overview
 
@@ -41,7 +41,7 @@ Moesif Developer Portal currently supports Stripe.
 - Kong Konnect
 - Tyk Gateway
 
-![Architecture Diagram of Moesif Developer Portal](https://raw.githubusercontent.com/Moesif/moesif-developer-portal/main/my-dev-portal/src/images/assets/dev-portal-architecture-diagram.svg)
+![Architecture Diagram of Moesif Developer Portal](https://raw.githubusercontent.com/Moesif/moesif-developer-portal/main/my-dev-portal/src/images/assets/dev-portal-architecture-diagram.svg "A high-level architecture diagram of Moesif Developer Portal")
 
 ## Prerequisites
 
@@ -60,14 +60,14 @@ Below is a step-by-step guide on how to set up the Moesif Developer Portal. Sinc
 
 In order for new customers to sign up, you must configure an identity provider. Moesif supports two identity providers:
 
-- [Configure the portal with Auth0](https://www.moesif.com/docs/developer-portal/configuring-auth0-as-an-identity-provider/)
-- [Configure the portal with Okta](https://www.moesif.com/docs/developer-portal/configuring-okta-as-an-identity-provider/)
+- [Configure the portal with Auth0](https://github.com/Moesif/moesif-developer-portal/wiki/Configure-Auth0-for-Identity)
+- [Configure the portal with Okta](https://github.com/Moesif/moesif-developer-portal/wiki/Configure-Okta-for-Identity)
 
 ### 2. Configuring Billing Provider
 
 In order for new customers to purchase paid plans with a credit card, you must configure a billing provider. Currently, Stripe is the only supported billing provider. However, the portal can be modified for alternate checkout flows.
 
-- [Configure Stripe as the billing provider](https://www.moesif.com/docs/developer-portal/configuring-stripe-as-a-billing-provider/)
+- [Configure Stripe as the billing provider](https://github.com/Moesif/moesif-developer-portal/wiki/Configure-Stripe-for-Checkout/)
 
 ### 3. Configuring API Management or Provisioning Plugin
 
@@ -76,15 +76,15 @@ The developer portal has plugins for many different provisioning flows including
 
 The plugins are available in the `./plugins` directory of the repository. Instructions are below:
 
-- [Configure Auth0 Machine2Machine plugin](https://github.com/Moesif/moesif-developer-portal/tree/main/plugins/auth0-m2m) as the key provisioning service
-- [Configure JWT plugin](https://github.com/Moesif/moesif-developer-portal/tree/main/plugins/jwt) as the key provisioning service
-- [Configure Kong Gateway plugin](https://github.com/Moesif/moesif-developer-portal/tree/main/plugins/kong-gateway) as the key provisioning service
-- [Configure Kong Konnect plugin](https://github.com/Moesif/moesif-developer-portal/tree/main/plugins/kong-konnect) as the key provisioning service
-- [Configure Tyk plugin](https://github.com/Moesif/moesif-developer-portal/tree/main/plugins/tyk) as the key provisioning service
+- [Configure Auth0 Machine2Machine plugin](https://github.com/Moesif/moesif-developer-portal/wiki/Set-up-Auth0-M2M-Plugin) as the key provisioning service
+- [Configure JWT plugin](https://github.com/Moesif/moesif-developer-portal/wiki/Set-up-Custom-Provisioning-%28JWT%29) as the key provisioning service
+- [Configure Kong Gateway plugin](https://github.com/Moesif/moesif-developer-portal/wiki/Set-up-Kong-Gateway-Plugin) as the key provisioning service
+- [Configure Kong Konnect plugin](https://github.com/Moesif/moesif-developer-portal/wiki/Set-up-Kong-Konnect-Plugin) as the key provisioning service
+- [Configure Tyk plugin](https://github.com/Moesif/moesif-developer-portal/wiki/Set-up-Tyk-Plugin) as the key provisioning service
 
 ### Building Your Own Provisioning Plugin
 
-You can also implement your own logic to generate API keys. For more information, see [Build Your Own Key Provisioning Plugin](http://moesif.com/docs/developer-portal/setup-custom-provisioning/#build-your-own-key-provisioning-plugin).
+You can also implement your own logic to generate API keys. For more information, see [Build Your Own Key Provisioning Plugin](https://github.com/Moesif/moesif-developer-portal/wiki/Set-up-Custom-Provisioning-%28JWT%29).
 
 ## Running the Portal
 
