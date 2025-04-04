@@ -1,4 +1,4 @@
-The Dashboard of the Moesif Developer Portal is powered by [Moesif Embedded Templates]({{site.baseurl}}/embedded-templates/creating-and-using-templates/). This functionality enables API logs, usage metrics, and other visualizations to be seamlessly displayed within the developer portal for your customers.
+The Dashboard of the Moesif Developer Portal is powered by [Moesif Embedded Templates](https://moesif.com/docs/embedded-templates/creating-and-using-templates/). This functionality enables API logs, usage metrics, and other visualizations to be seamlessly displayed within the developer portal for your customers.
 
 ![Pans page in the Developer Portal showing usage and metrics](https://github.com/user-attachments/assets/416d2ea9-29aa-40b2-889e-b48e45e93e2a "Plans page in the Developer Portal showing usage and metrics")
 
