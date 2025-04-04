@@ -23,12 +23,11 @@ my-dev-portal-api.env.APP_PAYMENT_PROVIDER=custom
 ```
 
 ## Define Your Product Subscription
-Use Moesif's [Product Catalog]({{site.baseurl}}/product-catalog/) feature to create 
-the Plan and Price for your product subscription. Make sure you [create a custom 
-plan]({{site.baseurl}}/product-catalog/managing-plans/#creating-a-plan) by selecting __Custom__. After successfully, creating the plans and prices, the developer portal 
+Use Moesif's [Product Catalog](https://moesif.com/docs/product-catalog/) feature to create 
+the Plan and Price for your product subscription. Make sure you [create a custom plan](https://moesif.com/docs/product-catalog/managing-plans/#creating-a-plan) by selecting __Custom__ in the __Billing Provider__ dropdown. After successfully, creating the plans and prices, the developer portal 
 shows the available plans in the __Plans__ page.
 
-<img class="lazyload blur-up" data-src="{{site.baseurl}}/images/docs/developer-portal/plans-page-custom-plan.png" width="700" alt="Plans page in the Developer Portal showing a custom plan">
+![Plans page in the Developer Portal showing a custom plan](https://github.com/user-attachments/assets/a8a435cb-6ebc-4e3b-924d-bc24ece5a7b7 "Plans page in the Developer Portal showing a custom plan")
 
 ## Implement the Checkout Process Form
 Now you need to implement the checkout process form for your custom plan as the 
